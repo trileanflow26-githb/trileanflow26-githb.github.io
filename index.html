@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARTIN BUNYI — Found Objects &amp; House Archive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Helvetica Neue', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            gallery: '#F5F5F3',
+            ink: '#111111',
+            stoneMuted: '#6E6E6A',
+            hairline: '#E6E6E2',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Editorial Minimalist Overrides */
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle image hover zoom */
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    .product-card:hover .quick-view-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D6D2;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8A8A2;
+    }
+
+    /* Hide scrollbar for horizontal category strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal fade transition */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink bg-white selection:bg-ink selection:text-white">
+
+  <!-- =========================================================
+       1. TOP ANNOUNCEMENT BAR
+  ========================================================== -->
+  <div class="bg-ink text-white text-[11px] tracking-[0.08em] uppercase py-2.5 px-4 text-center font-normal">
+    All items are available for local pickup &amp; purchase exclusively via Facebook Marketplace — Updated daily
+  </div>
+
+  <!-- =========================================================
+       2. STICKY MINIMAL HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Wordmark -->
+      <button
+        id="brandLogoBtn"
+        type="button"
+        class="text-sm sm:text-[15px] font-medium tracking-[0.18em] uppercase text-ink hover:opacity-70 transition-opacity text-left"
+        aria-label="Martin Bunyi Home"
+      >
+        MARTIN BUNYI
+      </button>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-[12px] tracking-[0.08em] uppercase text-stoneMuted" aria-label="Main Categories">
+        <button data-nav-cat="All" class="nav-cat-btn text-ink font-medium border-b border-ink pb-0.5 transition-colors">All</button>
+        <button data-nav-cat="Tools" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Tools</button>
+        <button data-nav-cat="Books" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Books</button>
+        <button data-nav-cat="Art" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Art</button>
+        <button data-nav-cat="Toys" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Toys</button>
+        <button data-nav-cat="Clothes" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Clothes</button>
+      </nav>
+
+      <!-- Right: Utility Actions -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Search Toggle -->
+        <button
+          id="searchToggleBtn"
+          type="button"
+          class="p-2 text-ink hover:opacity-60 transition-opacity"
+          aria-label="Toggle Search"
+          title="Search catalog"
+        >
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </button>
+
+        <!-- Manage / Sync Button -->
+        <button
+          id="openManagerBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-2 border border-hairline hover:border-ink px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.06em] text-ink transition-colors"
+        >
+          <span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span>
+          Manage / Sync
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden p-2 text-ink hover:opacity-60 transition-opacity"
+          aria-label="Open Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Full-Width Search Bar -->
+    <div id="searchBarContainer" class="hidden border-t border-hairline bg-white">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex items-center gap-3">
+        <svg class="w-4 h-4 text-stoneMuted shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by object, maker, material, or item code (e.g. Stanley, MB-004, Japan)..."
+          class="w-full text-sm bg-transparent focus:outline-none placeholder:text-stoneMuted/70"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden text-[11px] font-mono uppercase tracking-wider text-stoneMuted hover:text-ink px-2 py-1"
+        >
+          Clear
+        </button>
+        <button
+          id="closeSearchBtn"
+          type="button"
+          class="text-stoneMuted hover:text-ink p-1"
+          aria-label="Close Search"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-hairline bg-white px-4 py-4 space-y-3">
+      <div class="grid grid-cols-3 gap-2 text-[12px] uppercase tracking-[0.08em]">
+        <button data-nav-cat="All" class="mobile-cat-btn text-left py-2 border-b border-hairline text-ink font-medium">All</button>
+        <button data-nav-cat="Tools" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Tools</button>
+        <button data-nav-cat="Books" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Books</button>
+        <button data-nav-cat="Art" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Art</button>
+        <button data-nav-cat="Toys" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Toys</button>
+        <button data-nav-cat="Clothes" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Clothes</button>
+      </div>
+      <div class="pt-2">
+        <button
+          id="openManagerMobileBtn"
+          type="button"
+          class="w-full flex items-center justify-center gap-2 border border-ink py-2.5 text-[11px] font-mono uppercase tracking-[0.08em]"
+        >
+          <span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span>
+          Manage / Sync Catalog
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. EDITORIAL HERO BANNER
+  ========================================================== -->
+  <section class="border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-6 px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-24 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-hairline">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-stoneMuted mb-5">
+            Archive No. 01 — martinbunyi.com
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-light tracking-[-0.025em] leading-[1.12] text-ink max-w-xl">
+            Found Objects &amp; House Archive
+          </h1>
+          <p class="mt-6 text-sm sm:text-[15px] leading-relaxed text-stoneMuted max-w-md font-light">
+            A rotating personal index of workshop tools, monographs, prints, vintage toys, and garments from around the house. Every piece is photographed, listed on Facebook Marketplace, and catalogued here for quiet browsing.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-hairline flex flex-wrap items-center gap-6">
+          <a
+            href="#catalog"
+            class="inline-flex items-center gap-2 bg-ink text-white px-6 py-3 text-[12px] uppercase tracking-[0.1em] hover:bg-ink/85 transition-colors"
+          >
+            Explore Catalog
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button
+            id="howBuyingWorksBtn"
+            type="button"
+            class="text-[12px] uppercase tracking-[0.08em] text-ink border-b border-ink pb-0.5 hover:opacity-60 transition-opacity"
+          >
+            How Buying Works
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Curated Architectural / Still-Life Photo -->
+      <div class="lg:col-span-6 bg-gallery relative min-h-[300px] sm:min-h-[400px] lg:min-h-[520px] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=85"
+          alt="Curated minimalist home objects and architectural still life"
+          class="w-full h-full object-cover object-center"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden absolute inset-0 flex items-center justify-center p-8 text-center">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-stoneMuted">MARTIN BUNYI</p>
+            <p class="text-sm text-stoneMuted mt-1">Curated House Archive</p>
+          </div>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/90 backdrop-blur-sm border border-hairline px-3.5 py-2 flex items-center gap-3">
+          <span class="w-1.5 h-1.5 bg-emerald-600 shrink-0"></span>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-ink">
+            Synced with Facebook Marketplace · <span id="heroSyncCount">12</span> Objects Indexed
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. FILTER & UTILITY BAR
+  ========================================================== -->
+  <section id="catalog" class="sticky top-16 z-30 bg-white/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 py-3.5">
+        <!-- Category Tabs with Counts -->
+        <div id="categoryTabsContainer" class="flex items-center gap-5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Right Controls: Condition, Show/Hide Sold, Sort -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-hairline text-[12px]">
+          <!-- Condition Filter -->
+          <div class="flex items-center gap-1.5">
+            <label for="conditionFilter" class="font-mono text-[10px] uppercase tracking-wider text-stoneMuted">Cond:</label>
+            <select
+              id="conditionFilter"
+              class="bg-transparent border border-hairline hover:border-ink px-2.5 py-1.5 text-[12px] text-ink focus:outline-none focus:border-ink cursor-pointer"
+            >
+              <option value="All">All Conditions</option>
+              <option value="Mint / Like New">Mint / Like New</option>
+              <option value="Good Vintage">Good Vintage</option>
+              <option value="Well-Loved">Well-Loved</option>
+            </select>
+          </div>
+
+          <!-- Availability Toggle -->
+          <button
+            id="toggleSoldBtn"
+            type="button"
+            class="border border-hairline hover:border-ink px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.05em] text-ink transition-colors"
+            aria-pressed="false"
+          >
+            Hide Sold
+          </button>
+
+          <!-- Sort Selector -->
+          <div class="flex items-center gap-1.5 ml-auto lg:ml-0">
+            <label for="sortSelect" class="font-mono text-[10px] uppercase tracking-wider text-stoneMuted">Sort:</label>
+            <select
+              id="sortSelect"
+              class="bg-transparent border border-hairline hover:border-ink px-2.5 py-1.5 text-[12px] text-ink focus:outline-none focus:border-ink cursor-pointer"
+            >
+              <option value="newest">Newest Listed</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CURATED PRODUCT GRID
+  ========================================================== -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 min-h-[50vh]">
+    <!-- Active Filter Summary -->
+    <div class="flex items-center justify-between mb-6 text-[11px] font-mono uppercase tracking-[0.08em] text-stoneMuted">
+      <span id="resultsCountLabel">Showing 12 Objects</span>
+      <button id="resetFiltersBtn" type="button" class="hidden text-ink border-b border-ink hover:opacity-60">
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Responsive Grid: 2 cols mobile, 3 cols md, 4 cols lg -->
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-24 text-center border border-hairline bg-gallery/40">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-stoneMuted mb-2">No matching objects</p>
+      <p class="text-sm text-stoneMuted mb-6">Try adjusting your category, condition, or search query.</p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="bg-ink text-white px-5 py-2.5 text-[11px] uppercase tracking-[0.1em] hover:bg-ink/85 transition-colors"
+      >
+        View All Objects
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       8. MINIMAL FOOTER (ATTICUS FINCH STYLE)
+  ========================================================== -->
+  <footer class="border-t border-hairline mt-16 bg-white">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+        <!-- Column 1: Brand / About -->
+        <div class="space-y-3">
+          <p class="text-xs font-medium tracking-[0.18em] uppercase text-ink">MARTIN BUNYI</p>
+          <p class="text-xs leading-relaxed text-stoneMuted max-w-xs">
+            Personal catalog of used found objects, tools, books, art, toys, and garments. Photographed via Muse and sold exclusively through Facebook Marketplace.
+          </p>
+          <p class="font-mono text-[11px] text-stoneMuted pt-2">martinbunyi.com</p>
+        </div>
+
+        <!-- Column 2: Information -->
+        <div class="space-y-2.5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink mb-3">Information</p>
+          <ul class="space-y-2 text-xs text-stoneMuted">
+            <li><button type="button" class="footer-info-btn hover:text-ink transition-colors" data-info="buying">How to Purchase</button></li>
+            <li><button type="button" class="footer-info-btn hover:text-ink transition-colors" data-info="condition">Condition Guide</button></li>
+            <li><button type="button" class="footer-info-btn hover:text-ink transition-colors" data-info="pickup">Local Pickup &amp; Shipping</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Connect -->
+        <div class="space-y-2.5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink mb-3">Connect</p>
+          <ul class="space-y-2 text-xs text-stoneMuted">
+            <li>
+              <a
+                href="https://www.facebook.com/marketplace/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-ink transition-colors inline-flex items-center gap-1"
+              >
+                Facebook Marketplace Profile ↗
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@martinbunyi.com" class="hover:text-ink transition-colors">
+                hello@martinbunyi.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] font-mono text-stoneMuted">
+        <span>© <span id="currentYear"></span> MARTIN BUNYI. All rights reserved.</span>
+        <span>Catalog Only — No On-Site Checkout</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       6. PRODUCT DETAIL MODAL
+  ========================================================== -->
+  <div
+    id="productModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white w-full max-w-5xl min-h-screen sm:min-h-0 sm:max-h-[90vh] overflow-y-auto border border-hairline relative grid grid-cols-1 lg:grid-cols-12">
+      <!-- Close Button -->
+      <button
+        id="closeProductModalBtn"
+        type="button"
+        class="absolute top-4 right-4 z-10 w-9 h-9 bg-white/90 border border-hairline flex items-center justify-center text-ink hover:border-ink transition-colors"
+        aria-label="Close detail view"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left: Gallery -->
+      <div class="lg:col-span-7 bg-gallery p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-hairline">
+        <div class="relative aspect-[4/5] w-full bg-gallery overflow-hidden flex items-center justify-center">
+          <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover" />
+          <div id="modalImgFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gallery">
+            <span id="modalFallbackCode" class="font-mono text-xs text-stoneMuted tracking-widest uppercase"></span>
+            <span id="modalFallbackTitle" class="text-sm text-ink mt-2"></span>
+          </div>
+          <span
+            id="modalSoldOverlay"
+            class="hidden absolute top-4 left-4 bg-ink text-white font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1"
+          >
+            SOLD
+          </span>
+        </div>
+
+        <!-- Thumbnail Switcher -->
+        <div id="modalThumbnails" class="flex items-center gap-2.5 mt-4 overflow-x-auto no-scrollbar">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Right: Editorial Specs & Marketplace CTA -->
+      <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-stoneMuted mb-3 pr-8">
+            <span id="modalCode">MB-001</span>
+            <span id="modalAvailability" class="inline-flex items-center gap-1.5 text-emerald-700">
+              <span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span>
+              Available
+            </span>
+          </div>
+
+          <h2 id="modalTitle" class="text-xl sm:text-2xl font-normal tracking-[-0.015em] text-ink leading-snug">
+            Item Title
+          </h2>
+
+          <p id="modalPrice" class="font-mono text-lg text-ink mt-3">$0</p>
+
+          <!-- Metadata Grid -->
+          <div class="mt-6 pt-5 border-t border-hairline grid grid-cols-2 gap-y-4 gap-x-4 text-xs">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-1">Category</p>
+              <p id="modalCategory" class="text-ink">—</p>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-1">Condition</p>
+              <p id="modalCondition" class="text-ink">—</p>
+            </div>
+            <div class="col-span-2">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-1">Dimensions / Details</p>
+              <p id="modalDetails" class="text-ink leading-relaxed">—</p>
+            </div>
+          </div>
+
+          <!-- Personal Note -->
+          <div class="mt-6 pt-5 border-t border-hairline">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-2">Archive Note</p>
+            <p id="modalNote" class="text-xs sm:text-[13px] leading-relaxed text-stoneMuted">
+              —
+            </p>
+          </div>
+
+          <!-- Pickup & Sync Indicator -->
+          <div class="mt-6 p-3.5 bg-gallery border border-hairline space-y-1.5">
+            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink">
+              <span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span>
+              Listed on Facebook Marketplace
+            </div>
+            <p class="text-[11px] text-stoneMuted leading-relaxed">
+              Local porch pickup or public meetup arranged directly via Facebook Messenger. Cash, Venmo, or Zelle at pickup.
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 pt-6 border-t border-hairline space-y-2.5">
+          <a
+            id="modalBuyBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center justify-center gap-2 bg-ink text-white py-3.5 px-5 text-[12px] uppercase tracking-[0.1em] hover:bg-ink/85 transition-colors"
+          >
+            View &amp; Buy on Facebook Marketplace ↗
+          </a>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              id="modalCopyLinkBtn"
+              type="button"
+              class="border border-hairline hover:border-ink py-2.5 px-3 text-[11px] font-mono uppercase tracking-[0.06em] text-ink transition-colors"
+            >
+              Copy Item Link
+            </button>
+            <button
+              id="modalShareBtn"
+              type="button"
+              class="border border-hairline hover:border-ink py-2.5 px-3 text-[11px] font-mono uppercase tracking-[0.06em] text-ink transition-colors"
+            >
+              Share
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. INTERACTIVE "MUSE / MARKETPLACE SYNC" MANAGER MODAL
+  ========================================================== -->
+  <div
+    id="managerModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="managerTitle"
+  >
+    <div class="bg-white w-full max-w-4xl min-h-screen sm:min-h-0 sm:max-h-[90vh] overflow-y-auto border border-hairline">
+      <!-- Header -->
+      <div class="sticky top-0 z-10 bg-white border-b border-hairline px-6 py-4 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-stoneMuted">Catalog Admin Preview</p>
+          <h2 id="managerTitle" class="text-base font-medium text-ink">Muse → Facebook Marketplace Sync</h2>
+        </div>
+        <button
+          id="closeManagerModalBtn"
+          type="button"
+          class="w-8 h-8 border border-hairline hover:border-ink flex items-center justify-center text-ink"
+          aria-label="Close Manager"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-8">
+        <!-- Quick Simulate Sync Banner -->
+        <div class="bg-gallery border border-hairline p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+              <span class="w-2 h-2 bg-emerald-600 inline-block"></span>
+              Automated Feed Simulation
+            </div>
+            <p class="text-xs text-stoneMuted max-w-lg leading-relaxed">
+              Test how a newly photographed object in Muse publishes to Facebook Marketplace and appears automatically in your martinbunyi.com catalog.
+            </p>
+          </div>
+          <button
+            id="simulateSyncBtn"
+            type="button"
+            class="shrink-0 bg-ink text-white px-4 py-2.5 text-[11px] font-mono uppercase tracking-[0.08em] hover:bg-ink/85 transition-colors"
+          >
+            + Simulate Muse → Marketplace Sync
+          </button>
+        </div>
+
+        <!-- Two-Column Layout: Add Item Form + Live Inventory Toggles -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Manual Add Form -->
+          <div class="lg:col-span-5 border border-hairline p-5">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink mb-4">Add Object Manually</h3>
+            <form id="addItemForm" class="space-y-3.5 text-xs">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Title *</label>
+                <input name="title" required type="text" placeholder="e.g. Vintage Brass Compass" class="w-full border border-hairline px-3 py-2 focus:outline-none focus:border-ink" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Category *</label>
+                  <select name="category" class="w-full border border-hairline px-2.5 py-2 bg-white focus:outline-none focus:border-ink">
+                    <option value="Tools">Tools</option>
+                    <option value="Books">Books</option>
+                    <option value="Art">Art</option>
+                    <option value="Toys">Toys</option>
+                    <option value="Clothes">Clothes</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Price (USD) *</label>
+                  <input name="price" required type="number" min="1" placeholder="45" class="w-full border border-hairline px-3 py-2 focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Condition</label>
+                <select name="condition" class="w-full border border-hairline px-2.5 py-2 bg-white focus:outline-none focus:border-ink">
+                  <option value="Mint / Like New">Mint / Like New</option>
+                  <option value="Good Vintage">Good Vintage</option>
+                  <option value="Well-Loved">Well-Loved</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Facebook Marketplace URL</label>
+                <input name="marketplaceUrl" type="url" placeholder="https://www.facebook.com/marketplace/item/..." class="w-full border border-hairline px-3 py-2 focus:outline-none focus:border-ink" />
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Photo URL (optional)</label>
+                <input name="image" type="url" placeholder="https://images.unsplash.com/..." class="w-full border border-hairline px-3 py-2 focus:outline-none focus:border-ink" />
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Archive Note</label>
+                <textarea name="note" rows="2" placeholder="Where it was found, patina, or pickup details..." class="w-full border border-hairline px-3 py-2 focus:outline-none focus:border-ink"></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-ink text-white py-2.5 text-[11px] font-mono uppercase tracking-[0.08em] hover:bg-ink/85 transition-colors"
+              >
+                Publish to Catalog
+              </button>
+            </form>
+          </div>
+
+          <!-- Existing Inventory Quick Toggle List -->
+          <div class="lg:col-span-7 border border-hairline p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink">Live Inventory Status</h3>
+              <span id="managerCountLabel" class="font-mono text-[10px] text-stoneMuted">12 Items</span>
+            </div>
+            <div id="managerInventoryList" class="divide-y divide-hairline overflow-y-auto max-h-[420px] pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INFO MODAL (HOW BUYING WORKS / CONDITION GUIDE / PICKUP)
+  ========================================================== -->
+  <div
+    id="infoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white w-full max-w-lg border border-hairline p-6 sm:p-8 relative">
+      <button
+        id="closeInfoModalBtn"
+        type="button"
+        class="absolute top-4 right-4 w-8 h-8 border border-hairline hover:border-ink flex items-center justify-center text-ink"
+        aria-label="Close Info"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <p id="infoModalKicker" class="font-mono text-[10px] uppercase tracking-[0.12em] text-stoneMuted mb-2">Information</p>
+      <h3 id="infoModalTitle" class="text-lg font-normal text-ink mb-4">How Buying Works</h3>
+      <div id="infoModalBody" class="text-xs sm:text-[13px] leading-relaxed text-stoneMuted space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white px-4 py-3 text-xs font-mono tracking-[0.04em] border border-ink shadow-lg max-w-sm"
+    role="status"
+    aria-live="polite"
+  >
+    Notification
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. INITIAL CURATED CATALOG DATA (12 OBJECTS)
+      // ---------------------------------------------------------
+      const initialCatalog = [
+        {
+          id: 'mb-012',
+          code: 'MB-012',
+          title: 'Vintage Stanley No. 4 Smoothing Plane',
+          category: 'Tools',
+          price: 85,
+          condition: 'Good Vintage',
+          sold: false,
+          listedAt: '2026-12-08',
+          details: 'Cast iron body, rosewood tote & knob, 2" cutter iron. Length: 9.75 in.',
+          note: 'Found wrapped in oiled linen in the basement workshop. Sole is dead flat and the blade holds a razor edge.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281901/',
+          images: [
+            'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&q=80',
+            'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-011',
+          code: 'MB-011',
+          title: 'Dieter Rams: As Little Design as Possible',
+          category: 'Books',
+          price: 68,
+          condition: 'Mint / Like New',
+          sold: false,
+          listedAt: '2026-12-07',
+          details: 'Phaidon Hardcover, 398 pages. Clean dust jacket, tight binding.',
+          note: 'Kept on the studio reference shelf. Zero dog-ears or annotations—an essential industrial design monograph.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281902/',
+          images: [
+            'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
+            'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-010',
+          code: 'MB-010',
+          title: 'Framed 1970s Japanese Woodblock Print',
+          category: 'Art',
+          price: 145,
+          condition: 'Good Vintage',
+          sold: false,
+          listedAt: '2026-12-06',
+          details: '16 × 20 in. solid white oak frame, archival mat, UV glass.',
+          note: 'Hung in the north hallway for years. Subtle natural paper toning that gives the indigo ink real depth.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281903/',
+          images: [
+            'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-009',
+          code: 'MB-009',
+          title: 'Japanese Selvedge Indigo Chore Jacket',
+          category: 'Clothes',
+          price: 120,
+          condition: 'Good Vintage',
+          sold: false,
+          listedAt: '2026-12-05',
+          details: 'Size Large (Pit-to-pit 23", Length 28.5"). 12oz rope-dyed cotton.',
+          note: 'Broken in naturally with light sleeve honeycombing. Three patch pockets and brass donut buttons.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281904/',
+          images: [
+            'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-008',
+          code: 'MB-008',
+          title: '1980s Die-Cast Wind-Up Tin Robot',
+          category: 'Toys',
+          price: 55,
+          condition: 'Well-Loved',
+          sold: false,
+          listedAt: '2026-12-04',
+          details: 'Height: 7.5 in. Lithographed tinplate with original wind-up key.',
+          note: 'Still walks smoothly across a flat table. Honest shelf wear and tiny paint flecks from decades of display.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281905/',
+          images: [
+            'https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-007',
+          code: 'MB-007',
+          title: 'Mitutoyo 6" Stainless Vernier Caliper',
+          category: 'Tools',
+          price: 48,
+          condition: 'Mint / Like New',
+          sold: false,
+          listedAt: '2026-12-03',
+          details: 'Made in Japan. Metric & Imperial dual scale, original fitted case.',
+          note: 'Silky smooth thumb roller and crisp engraved graduations. Never dropped, stored dry.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281906/',
+          images: [
+            'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-006',
+          code: 'MB-006',
+          title: 'Mid-Century Stoneware Studio Vase',
+          category: 'Art',
+          price: 62,
+          condition: 'Mint / Like New',
+          sold: true,
+          listedAt: '2026-12-02',
+          details: 'Height: 9 in. Matte iron-speckled glaze, signed on base.',
+          note: 'Wheel-thrown stoneware piece from a local estate. Holds dried branches effortlessly.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281907/',
+          images: [
+            'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-005',
+          code: 'MB-005',
+          title: 'Vintage Polaroid SX-70 Land Camera',
+          category: 'Toys',
+          price: 165,
+          condition: 'Good Vintage',
+          sold: false,
+          listedAt: '2026-12-01',
+          details: 'Brushed chrome & tan leatherette. Folding SLR instant camera.',
+          note: 'Bellows are light-tight and focus wheel glides cleanly. Tested with an empty cartridge—motor cycles.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281908/',
+          images: [
+            'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-004',
+          code: 'MB-004',
+          title: 'First Edition Architectural Monograph',
+          category: 'Books',
+          price: 42,
+          condition: 'Good Vintage',
+          sold: false,
+          listedAt: '2026-11-30',
+          details: 'Clothbound hardcover, 260 pages, full-bleed black & white plates.',
+          note: 'Slight sunning along the linen spine. Heavyweight uncoated paper stock throughout.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281909/',
+          images: [
+            'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-003',
+          code: 'MB-003',
+          title: 'Heavyweight Waxed Canvas Tool Roll',
+          category: 'Tools',
+          price: 38,
+          condition: 'Well-Loved',
+          sold: false,
+          listedAt: '2026-11-29',
+          details: '18oz Martexin waxed duck canvas, 10 pockets, bridle leather straps.',
+          note: 'Rich crease patina from carrying chisels and wrenches. All copper rivets intact.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281910/',
+          images: [
+            'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-002',
+          code: 'MB-002',
+          title: 'Hand-Carved Walnut Travel Chess Set',
+          category: 'Toys',
+          price: 74,
+          condition: 'Mint / Like New',
+          sold: true,
+          listedAt: '2026-11-28',
+          details: '11 × 11 in. folding magnetic board, felt-lined interior.',
+          note: 'Complete 32-piece set with weighted Staunton pieces. Great cabin or coffee table object.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281911/',
+          images: [
+            'https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=900&q=80'
+          ]
+        },
+        {
+          id: 'mb-001',
+          code: 'MB-001',
+          title: 'Merino Wool Ribbed Fisherman Crewneck',
+          category: 'Clothes',
+          price: 78,
+          condition: 'Mint / Like New',
+          sold: false,
+          listedAt: '2026-11-27',
+          details: 'Size Medium (Relaxed fit). 100% Australian Merino, oatmeal marl.',
+          note: 'Worn twice and stored folded with cedar. Zero pilling, substantial hand-feel.',
+          marketplaceUrl: 'https://www.facebook.com/marketplace/item/104829104281912/',
+          images: [
+            'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80'
+          ]
+        }
+      ];
+
+      // Sample pool for "Simulate Muse -> Marketplace Sync"
+      const simulatedMuseItems = [
+        {
+          title: 'Brass Architectural Articulating Desk Lamp',
+          category: 'Art',
+          price: 110,
+          condition: 'Good Vintage',
+          details: 'Solid spun brass shade, weighted cast base, braided cloth cord.',
+          note: 'Photographed via Muse & synced automatically. Warm patina with working rotary switch.',
+          image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          title: 'Vintage Leather-Bound Field Sketchbook',
+          category: 'Books',
+          price: 34,
+          condition: 'Mint / Like New',
+          details: '8 × 10 in., 160gsm cold-press cotton rag, unused.',
+          note: 'Photographed via Muse & synced automatically. Unused studio stock from the flat file.',
+          image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          title: 'Japanese Pull Saw (Ryoba 240mm)',
+          category: 'Tools',
+          price: 40,
+          condition: 'Mint / Like New',
+          details: 'Dual-edge rip & crosscut blade, rattan-wrapped paulownia handle.',
+          note: 'Photographed via Muse & synced automatically. Barely used on a single walnut shelf project.',
+          image: 'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=900&q=80'
+        }
+      ];
+
+      // ---------------------------------------------------------
+      // 2. APPLICATION STATE
+      // ---------------------------------------------------------
+      let catalog = [...initialCatalog];
+      let simIndex = 0;
+
+      const state = {
+        category: 'All',
+        condition: 'All',
+        hideSold: false,
+        sort: 'newest',
+        search: '',
+        activeItemId: null
+      };
+
+      const CATEGORIES = ['All', 'Tools', 'Books', 'Art', 'Toys', 'Clothes'];
+
+      // ---------------------------------------------------------
+      // 3. DOM REFERENCES
+      // ---------------------------------------------------------
+      const productGrid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const categoryTabsContainer = document.getElementById('categoryTabsContainer');
+      const resultsCountLabel = document.getElementById('resultsCountLabel');
+      const heroSyncCount = document.getElementById('heroSyncCount');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+      const conditionFilter = document.getElementById('conditionFilter');
+      const toggleSoldBtn = document.getElementById('toggleSoldBtn');
+      const sortSelect = document.getElementById('sortSelect');
+
+      const searchToggleBtn = document.getElementById('searchToggleBtn');
+      const searchBarContainer = document.getElementById('searchBarContainer');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const closeSearchBtn = document.getElementById('closeSearchBtn');
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+
+      const productModal = document.getElementById('productModal');
+      const closeProductModalBtn = document.getElementById('closeProductModalBtn');
+      const modalMainImg = document.getElementById('modalMainImg');
+      const modalImgFallback = document.getElementById('modalImgFallback');
+      const modalFallbackCode = document.getElementById('modalFallbackCode');
+      const modalFallbackTitle = document.getElementById('modalFallbackTitle');
+      const modalSoldOverlay = document.getElementById('modalSoldOverlay');
+      const modalThumbnails = document.getElementById('modalThumbnails');
+      const modalCode = document.getElementById('modalCode');
+      const modalAvailability = document.getElementById('modalAvailability');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalPrice = document.getElementById('modalPrice');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalCondition = document.getElementById('modalCondition');
+      const modalDetails = document.getElementById('modalDetails');
+      const modalNote = document.getElementById('modalNote');
+      const modalBuyBtn = document.getElementById('modalBuyBtn');
+      const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
+      const modalShareBtn = document.getElementById('modalShareBtn');
+
+      const managerModal = document.getElementById('managerModal');
+      const openManagerBtn = document.getElementById('openManagerBtn');
+      const openManagerMobileBtn = document.getElementById('openManagerMobileBtn');
+      const closeManagerModalBtn = document.getElementById('closeManagerModalBtn');
+      const simulateSyncBtn = document.getElementById('simulateSyncBtn');
+      const addItemForm = document.getElementById('addItemForm');
+      const managerInventoryList = document.getElementById('managerInventoryList');
+      const managerCountLabel = document.getElementById('managerCountLabel');
+
+      const infoModal = document.getElementById('infoModal');
+      const closeInfoModalBtn = document.getElementById('closeInfoModalBtn');
+      const infoModalKicker = document.getElementById('infoModalKicker');
+      const infoModalTitle = document.getElementById('infoModalTitle');
+      const infoModalBody = document.getElementById('infoModalBody');
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      // ---------------------------------------------------------
+      // 4. UTILITIES
+      // ---------------------------------------------------------
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 3200);
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function formatPrice(num) {
+        return '$' + Number(num).toLocaleString('en-US');
+      }
+
+      function nextItemCode() {
+        const nextNum = catalog.length + 1;
+        return 'MB-' + String(nextNum).padStart(3, '0');
+      }
+
+      // ---------------------------------------------------------
+      // 5. FILTERING, SORTING & RENDERING
+      // ---------------------------------------------------------
+      function getFilteredItems() {
+        const q = state.search.trim().toLowerCase();
+
+        let items = catalog.filter((item) => {
+          if (state.category !== 'All' && item.category !== state.category) return false;
+          if (state.condition !== 'All' && item.condition !== state.condition) return false;
+          if (state.hideSold && item.sold) return false;
+
+          if (q) {
+            const haystack = `${item.title} ${item.category} ${item.condition} ${item.code} ${item.details} ${item.note}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'price-asc') {
+          items.sort((a, b) => a.price - b.price);
+        } else if (state.sort === 'price-desc') {
+          items.sort((a, b) => b.price - a.price);
+        } else {
+          // Newest first (by listedAt desc, then array order)
+          items.sort((a, b) => (b.listedAt || '').localeCompare(a.listedAt || ''));
+        }
+
+        return items;
+      }
+
+      function renderCategoryTabs() {
+        categoryTabsContainer.innerHTML = '';
+
+        CATEGORIES.forEach((cat) => {
+          const count = cat === 'All'
+            ? catalog.length
+            : catalog.filter((i) => i.category === cat).length;
+
+          const isActive = state.category === cat;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `shrink-0 text-[12px] uppercase tracking-[0.08em] pb-1 border-b transition-colors flex items-center gap-1.5 ${
+            isActive
+              ? 'text-ink font-medium border-ink'
+              : 'text-stoneMuted border-transparent hover:text-ink'
+          }`;
+          btn.innerHTML = `${cat} <span class="font-mono text-[10px] text-stoneMuted">(${count})</span>`;
+          btn.addEventListener('click', () => {
+            state.category = cat;
+            syncHeaderNavActive();
+            renderAll();
+          });
+          categoryTabsContainer.appendChild(btn);
+        });
+      }
+
+      function syncHeaderNavActive() {
+        document.querySelectorAll('.nav-cat-btn').forEach((btn) => {
+          const active = btn.dataset.navCat === state.category;
+          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('font-medium', active);
+          btn.classList.toggle('border-ink', active);
+          btn.classList.toggle('border-transparent', !active);
+        });
+        document.querySelectorAll('.mobile-cat-btn').forEach((btn) => {
+          const active = btn.dataset.navCat === state.category;
+          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('font-medium', active);
+          btn.classList.toggle('text-stoneMuted', !active);
+        });
+      }
+
+      function renderProductGrid() {
+        const items = getFilteredItems();
+        heroSyncCount.textContent = catalog.length;
+
+        const hasActiveFilter =
+          state.category !== 'All' ||
+          state.condition !== 'All' ||
+          state.hideSold ||
+          state.search.trim() !== '';
+
+        resetFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+        resultsCountLabel.textContent = `Showing ${items.length} ${items.length === 1 ? 'Object' : 'Objects'}`;
+
+        if (items.length === 0) {
+          productGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        productGrid.innerHTML = '';
+
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'product-card group cursor-pointer flex flex-col';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `View ${item.title}`);
+
+          const primaryImg = item.images && item.images.length > 0 ? item.images[0] : '';
+
+          card.innerHTML = `
+            <div class="relative aspect-[4/5] w-full bg-gallery overflow-hidden border border-hairline/60">
+              <img
+                src="${primaryImg}"
+                alt="${item.title}"
+                loading="lazy"
+                class="product-img w-full h-full object-cover object-center transition-transform duration-500 ease-out ${item.sold ? 'opacity-65 grayscale-[35%]' : ''}"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gallery">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-stoneMuted">${item.code}</span>
+                <span class="text-xs text-ink mt-1.5 line-clamp-2">${item.title}</span>
+              </div>
+
+              ${
+                item.sold
+                  ? `<span class="absolute top-3 left-3 bg-ink/90 text-white font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5">SOLD</span>`
+                  : `<span class="absolute top-3 left-3 bg-white/85 backdrop-blur-sm text-stoneMuted font-mono text-[10px] tracking-[0.06em] px-1.5 py-0.5 border border-hairline/80">${item.code}</span>`
+              }
+
+              <div class="quick-view-bar hidden sm:flex opacity-0 translate-y-1 transition-all duration-200 absolute inset-x-3 bottom-3 bg-white/95 backdrop-blur-sm border border-hairline py-2 px-3 items-center justify-between text-[10px] font-mono uppercase tracking-[0.08em] text-ink">
+                <span>Quick View</span>
+                <span>${item.sold ? 'Sold' : 'Marketplace ↗'}</span>
+              </div>
+            </div>
+
+            <div class="mt-3.5 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-[13px] sm:text-sm font-normal text-ink leading-snug group-hover:underline underline-offset-4 decoration-hairline">
+                  ${item.title}
+                </h3>
+                <p class="mt-1 text-[11px] text-stoneMuted">
+                  ${item.category} · ${item.condition}
+                </p>
+              </div>
+              <span class="font-mono text-[12px] sm:text-[13px] shrink-0 ${item.sold ? 'text-stoneMuted line-through' : 'text-ink'}">
+                ${formatPrice(item.price)}
+              </span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openProductModal(item.id));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProductModal(item.id);
+            }
+          });
+
+          productGrid.appendChild(card);
+        });
+      }
+
+      function renderManagerInventory() {
+        managerCountLabel.textContent = `${catalog.length} Items`;
+        managerInventoryList.innerHTML = '';
+
+        catalog.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'py-3 flex items-center justify-between gap-3 text-xs';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] text-stoneMuted">${item.code}</span>
+                <span class="font-medium text-ink truncate">${item.title}</span>
+              </div>
+              <p class="text-[11px] text-stoneMuted mt-0.5">${item.category} · ${formatPrice(item.price)}</p>
+            </div>
+            <button
+              type="button"
+              data-toggle-sold="${item.id}"
+              class="shrink-0 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors ${
+                item.sold
+                  ? 'border-hairline text-stoneMuted hover:border-ink hover:text-ink'
+                  : 'border-ink bg-ink text-white hover:bg-ink/80'
+              }"
+            >
+              ${item.sold ? 'Mark Available' : 'Mark Sold'}
+            </button>
+          `;
+
+          row.querySelector('button').addEventListener('click', () => {
+            item.sold = !item.sold;
+            renderAll();
+            renderManagerInventory();
+            showToast(`${item.code} marked as ${item.sold ? 'SOLD' : 'Available'}`);
+          });
+
+          managerInventoryList.appendChild(row);
+        });
+      }
+
+      function renderAll() {
+        renderCategoryTabs();
+        renderProductGrid();
+      }
+
+      // ---------------------------------------------------------
+      // 6. PRODUCT DETAIL MODAL
+      // ---------------------------------------------------------
+      function openProductModal(itemId) {
+        const item = catalog.find((i) => i.id === itemId);
+        if (!item) return;
+
+        state.activeItemId = itemId;
+
+        modalCode.textContent = item.code;
+        modalTitle.textContent = item.title;
+        modalPrice.textContent = formatPrice(item.price);
+        modalCategory.textContent = item.category;
+        modalCondition.textContent = item.condition;
+        modalDetails.textContent = item.details || 'Standard found object dimensions.';
+        modalNote.textContent = item.note || 'Photographed and listed on Facebook Marketplace.';
+
+        if (item.sold) {
+          modalAvailability.innerHTML = '<span class="w-1.5 h-1.5 bg-stoneMuted inline-block"></span> Sold';
+          modalAvailability.className = 'inline-flex items-center gap-1.5 text-stoneMuted';
+          modalSoldOverlay.classList.remove('hidden');
+
+          modalBuyBtn.textContent = 'Sold on Facebook Marketplace';
+          modalBuyBtn.removeAttribute('href');
+          modalBuyBtn.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+          modalAvailability.innerHTML = '<span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span> Available';
+          modalAvailability.className = 'inline-flex items-center gap-1.5 text-emerald-700';
+          modalSoldOverlay.classList.add('hidden');
+
+          modalBuyBtn.textContent = 'View & Buy on Facebook Marketplace ↗';
+          modalBuyBtn.href = item.marketplaceUrl || 'https://www.facebook.com/marketplace/';
+          modalBuyBtn.classList.remove('opacity-40', 'pointer-events-none');
+        }
+
+        // Gallery setup
+        const imgs = item.images && item.images.length ? item.images : [''];
+        setModalImage(imgs[0], item);
+
+        modalThumbnails.innerHTML = '';
+        if (imgs.length > 1) {
+          imgs.forEach((src, idx) => {
+            const thumb = document.createElement('button');
+            thumb.type = 'button';
+            thumb.className = `w-14 h-16 shrink-0 border ${idx === 0 ? 'border-ink' : 'border-hairline'} overflow-hidden bg-white`;
+            thumb.innerHTML = `<img src="${src}" alt="" class="w-full h-full object-cover" />`;
+            thumb.addEventListener('click', () => {
+              setModalImage(src, item);
+              modalThumbnails.querySelectorAll('button').forEach((b) => b.classList.replace('border-ink', 'border-hairline'));
+              thumb.classList.replace('border-hairline', 'border-ink');
+            });
+            modalThumbnails.appendChild(thumb);
+          });
+        }
+
+        productModal.classList.remove('hidden');
+        productModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function setModalImage(src, item) {
+        modalImgFallback.classList.add('hidden');
+        modalMainImg.style.display = 'block';
+        modalMainImg.src = src;
+        modalMainImg.alt = item.title;
+        modalMainImg.onerror = () => {
+          modalMainImg.style.display = 'none';
+          modalFallbackCode.textContent = item.code;
+          modalFallbackTitle.textContent = item.title;
+          modalImgFallback.classList.remove('hidden');
+        };
+      }
+
+      function closeProductModal() {
+        productModal.classList.add('hidden');
+        productModal.classList.remove('flex');
+        document.body.style.overflow = '';
+        state.activeItemId = null;
+      }
+
+      // ---------------------------------------------------------
+      // 7. MANAGER & INFO MODALS
+      // ---------------------------------------------------------
+      function openManagerModal() {
+        renderManagerInventory();
+        managerModal.classList.remove('hidden');
+        managerModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeManagerModal() {
+        managerModal.classList.add('hidden');
+        managerModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      const INFO_CONTENT = {
+        buying: {
+          kicker: 'How Buying Works',
+          title: 'Browse Here, Purchase on Facebook Marketplace',
+          html: `
+            <p><strong>martinbunyi.com</strong> is a quiet, organized archive of everything currently for sale from my home and studio. There is no shopping cart or on-site checkout.</p>
+            <p>1. Browse the catalog and click any object to inspect dimensions, condition, and notes.</p>
+            <p>2. Click <strong>"View &amp; Buy on Facebook Marketplace ↗"</strong> to jump straight to the active listing.</p>
+            <p>3. Message me directly on Facebook Marketplace to arrange pickup or ask questions.</p>
+          `
+        },
+        condition: {
+          kicker: 'Grading Standards',
+          title: 'Condition Guide',
+          html: `
+            <p><strong>Mint / Like New:</strong> Barely used or deadstock. No notable flaws, clean surfaces, and complete parts.</p>
+            <p><strong>Good Vintage:</strong> Honest age and light patina consistent with careful use. Structurally sound and ready for service.</p>
+            <p><strong>Well-Loved:</strong> Visible wear, scuffs, or character marks that add to the object's story. Priced accordingly.</p>
+          `
+        },
+        pickup: {
+          kicker: 'Logistics',
+          title: 'Local Pickup & Shipping',
+          html: `
+            <p>All items are available for local porch pickup or a nearby public meetup coordinated through Facebook Messenger.</p>
+            <p>Accepted payment at pickup: Cash, Venmo, or Zelle. Select smaller items (books, clothes, small tools) may be shipped via Marketplace checkout upon request.</p>
+          `
+        }
+      };
+
+      function openInfoModal(key) {
+        const data = INFO_CONTENT[key] || INFO_CONTENT.buying;
+        infoModalKicker.textContent = data.kicker;
+        infoModalTitle.textContent = data.title;
+        infoModalBody.innerHTML = data.html;
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeInfoModal() {
+        infoModal.classList.add('hidden');
+        infoModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // ---------------------------------------------------------
+      // 8. EVENT LISTENERS
+      // ---------------------------------------------------------
+      document.getElementById('brandLogoBtn').addEventListener('click', () => {
+        resetAllFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.nav-cat-btn, .mobile-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.navCat;
+          syncHeaderNavActive();
+          renderAll();
+          mobileNavDrawer.classList.add('hidden');
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Search Bar
+      searchToggleBtn.addEventListener('click', () => {
+        searchBarContainer.classList.toggle('hidden');
+        if (!searchBarContainer.classList.contains('hidden')) {
+          searchInput.focus();
+        }
+      });
+
+      closeSearchBtn.addEventListener('click', () => {
+        searchBarContainer.classList.add('hidden');
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+        renderProductGrid();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderProductGrid();
+        searchInput.focus();
+      });
+
+      // Mobile Drawer
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNavDrawer.classList.toggle('hidden');
+      });
+
+      // Filters & Sort
+      conditionFilter.addEventListener('change', (e) => {
+        state.condition = e.target.value;
+        renderProductGrid();
+      });
+
+      toggleSoldBtn.addEventListener('click', () => {
+        state.hideSold = !state.hideSold;
+        toggleSoldBtn.setAttribute('aria-pressed', String(state.hideSold));
+        toggleSoldBtn.textContent = state.hideSold ? 'Show Sold' : 'Hide Sold';
+        toggleSoldBtn.classList.toggle('bg-ink', state.hideSold);
+        toggleSoldBtn.classList.toggle('text-white', state.hideSold);
+        toggleSoldBtn.classList.toggle('border-ink', state.hideSold);
+        renderProductGrid();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProductGrid();
+      });
+
+      function resetAllFilters() {
+        state.category = 'All';
+        state.condition = 'All';
+        state.hideSold = false;
+        state.sort = 'newest';
+        state.search = '';
+
+        conditionFilter.value = 'All';
+        sortSelect.value = 'newest';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        toggleSoldBtn.textContent = 'Hide Sold';
+        toggleSoldBtn.classList.remove('bg-ink', 'text-white', 'border-ink');
+
+        syncHeaderNavActive();
+        renderAll();
+      }
+
+      resetFiltersBtn.addEventListener('click', resetAllFilters);
+      emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      // Product Modal Events
+      closeProductModalBtn.addEventListener('click', closeProductModal);
+      productModal.addEventListener('click', (e) => {
+        if (e.target === productModal) closeProductModal();
+      });
+
+      modalCopyLinkBtn.addEventListener('click', () => {
+        const item = catalog.find((i) => i.id === state.activeItemId);
+        const link = `https://martinbunyi.com/#${item ? item.code.toLowerCase() : ''}`;
+        copyTextToClipboard(link);
+        showToast(`Copied link: ${link}`);
+      });
+
+      modalShareBtn.addEventListener('click', () => {
+        const item = catalog.find((i) => i.id === state.activeItemId);
+        if (!item) return;
+        const shareText = `${item.title} (${formatPrice(item.price)}) — martinbunyi.com`;
+        copyTextToClipboard(shareText);
+        showToast('Shareable item summary copied to clipboard');
+      });
+
+      // Manager Modal Events
+      openManagerBtn.addEventListener('click', openManagerModal);
+      openManagerMobileBtn.addEventListener('click', () => {
+        mobileNavDrawer.classList.add('hidden');
+        openManagerModal();
+      });
+      closeManagerModalBtn.addEventListener('click', closeManagerModal);
+      managerModal.addEventListener('click', (e) => {
+        if (e.target === managerModal) closeManagerModal();
+      });
+
+      // Simulate Muse -> Marketplace Sync
+      simulateSyncBtn.addEventListener('click', () => {
+        const sample = simulatedMuseItems[simIndex % simulatedMuseItems.length];
+        simIndex++;
+
+        const code = nextItemCode();
+        const newItem = {
+          id: code.toLowerCase(),
+          code,
+          title: sample.title,
+          category: sample.category,
+          price: sample.price,
+          condition: sample.condition,
+          sold: false,
+          listedAt: new Date().toISOString().slice(0, 10),
+          details: sample.details,
+          note: sample.note,
+          marketplaceUrl: 'https://www.facebook.com/marketplace/',
+          images: [sample.image]
+        };
+
+        catalog.unshift(newItem);
+        renderAll();
+        renderManagerInventory();
+        showToast(`Synced from Muse: ${newItem.code} — ${newItem.title}`);
+      });
+
+      // Manual Add Form
+      addItemForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(addItemForm);
+        const code = nextItemCode();
+
+        const newItem = {
+          id: code.toLowerCase(),
+          code,
+          title: String(fd.get('title') || '').trim(),
+          category: String(fd.get('category') || 'Tools'),
+          price: Number(fd.get('price') || 0),
+          condition: String(fd.get('condition') || 'Good Vintage'),
+          sold: false,
+          listedAt: new Date().toISOString().slice(0, 10),
+          details: 'Listed via martinbunyi.com catalog manager.',
+          note: String(fd.get('note') || '').trim() || 'Available for local pickup via Facebook Marketplace.',
+          marketplaceUrl: String(fd.get('marketplaceUrl') || '').trim() || 'https://www.facebook.com/marketplace/',
+          images: [String(fd.get('image') || '').trim()]
+        };
+
+        catalog.unshift(newItem);
+        addItemForm.reset();
+        renderAll();
+        renderManagerInventory();
+        showToast(`Published ${newItem.code} to catalog`);
+      });
+
+      // Info Modal Events
+      document.getElementById('howBuyingWorksBtn').addEventListener('click', () => openInfoModal('buying'));
+      document.querySelectorAll('.footer-info-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openInfoModal(btn.dataset.info));
+      });
+      closeInfoModalBtn.addEventListener('click', closeInfoModal);
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) closeInfoModal();
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProductModal();
+          closeManagerModal();
+          closeInfoModal();
+        }
+      });
+
+      // Init
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
