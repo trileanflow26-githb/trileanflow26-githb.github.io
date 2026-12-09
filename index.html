@@ -435,8 +435,8 @@
           </span>
         </div>
 
-        <!-- Thumbnail Switcher -->
-        <div id="modalThumbnails" class="flex items-center gap-2.5 mt-4 overflow-x-auto no-scrollbar">
+        <!-- Photo Dots -->
+        <div id="modalDots" class="flex items-center justify-center gap-1 mt-4">
           <!-- Injected by JS -->
         </div>
       </div>
@@ -852,7 +852,7 @@
       const modalFallbackCode = document.getElementById('modalFallbackCode');
       const modalFallbackTitle = document.getElementById('modalFallbackTitle');
       const modalSoldOverlay = document.getElementById('modalSoldOverlay');
-      const modalThumbnails = document.getElementById('modalThumbnails');
+      const modalDots = document.getElementById('modalDots');
       const modalCode = document.getElementById('modalCode');
       const modalAvailability = document.getElementById('modalAvailability');
       const modalTitle = document.getElementById('modalTitle');
@@ -1262,19 +1262,26 @@
         const imgs = item.images && item.images.length ? item.images : [''];
         setModalImage(imgs[0], item);
 
-        modalThumbnails.innerHTML = '';
+        modalDots.innerHTML = '';
         if (imgs.length > 1) {
-          imgs.forEach((src, idx) => {
-            const thumb = document.createElement('button');
-            thumb.type = 'button';
-            thumb.className = `w-14 h-16 shrink-0 border ${idx === 0 ? 'border-ink' : 'border-hairline'} overflow-hidden bg-white`;
-            thumb.innerHTML = `<img src="${src}" alt="" class="w-full h-full object-cover" />`;
-            thumb.addEventListener('click', () => {
-              setModalImage(src, item);
-              modalThumbnails.querySelectorAll('button').forEach((b) => b.classList.replace('border-ink', 'border-hairline'));
-              thumb.classList.replace('border-hairline', 'border-ink');
+          const setActiveDot = (activeIdx) => {
+            modalDots.querySelectorAll('button > span').forEach((dot, dIdx) => {
+              dot.className = dIdx === activeIdx
+                ? 'block w-2.5 h-2.5 rounded-full bg-ink transition-all'
+                : 'block w-2 h-2 rounded-full bg-stone-300 transition-all';
             });
-            modalThumbnails.appendChild(thumb);
+          };
+          imgs.forEach((src, idx) => {
+            const dotBtn = document.createElement('button');
+            dotBtn.type = 'button';
+            dotBtn.className = 'w-7 h-7 grid place-items-center cursor-pointer';
+            dotBtn.setAttribute('aria-label', `Show photo ${idx + 1} of ${imgs.length}`);
+            dotBtn.innerHTML = `<span class="block ${idx === 0 ? 'w-2.5 h-2.5 bg-ink' : 'w-2 h-2 bg-stone-300'} rounded-full transition-all"></span>`;
+            dotBtn.addEventListener('click', () => {
+              setModalImage(src, item);
+              setActiveDot(idx);
+            });
+            modalDots.appendChild(dotBtn);
           });
         }
 
