@@ -981,6 +981,9 @@
         renderNavCategories();
       }
 
+      const MAX_NAV_VISIBLE = 7; // header shows this many entries; the rest fold into "More"
+      let moreDocListenerBound = false;
+
       function renderNavCategories() {
         const cats = getCategories();
         const onPick = (cat) => {
@@ -994,7 +997,10 @@
         const headerNav = document.getElementById('headerNavCats');
         if (headerNav) {
           headerNav.innerHTML = '';
-          cats.forEach((cat) => {
+          const visible = cats.slice(0, MAX_NAV_VISIBLE);
+          const extras = cats.slice(MAX_NAV_VISIBLE);
+
+          visible.forEach((cat) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.dataset.navCat = cat;
@@ -1003,6 +1009,57 @@
             btn.addEventListener('click', () => onPick(cat));
             headerNav.appendChild(btn);
           });
+
+          if (extras.length > 0) {
+            const wrap = document.createElement('div');
+            wrap.id = 'moreWrap';
+            wrap.className = 'relative';
+
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.id = 'moreBtn';
+            moreBtn.className = 'hover:text-ink pb-0.5 border-b border-transparent transition-colors';
+            moreBtn.textContent = 'More \u25BE';
+
+            const menu = document.createElement('div');
+            menu.id = 'moreMenu';
+            menu.className = 'hidden absolute right-0 top-full mt-2 bg-white border border-hairline shadow-lg py-1.5 min-w-[150px] z-50 flex flex-col items-stretch gap-0 normal-case';
+
+            extras.forEach((cat) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.dataset.navCat = cat;
+              btn.className = 'nav-cat-btn text-left px-3.5 py-1.5 hover:text-ink hover:bg-gallery transition-colors';
+              btn.textContent = cat;
+              btn.addEventListener('click', () => onPick(cat));
+              menu.appendChild(btn);
+            });
+
+            moreBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              menu.classList.toggle('hidden');
+            });
+
+            wrap.appendChild(moreBtn);
+            wrap.appendChild(menu);
+            headerNav.appendChild(wrap);
+
+            if (!moreDocListenerBound) {
+              moreDocListenerBound = true;
+              document.addEventListener('click', (e) => {
+                const m = document.getElementById('moreMenu');
+                const w = document.getElementById('moreWrap');
+                if (m && w && !m.classList.contains('hidden') && !w.contains(e.target)) {
+                  m.classList.add('hidden');
+                }
+              });
+            }
+
+            if (extras.includes(state.category)) {
+              moreBtn.classList.add('text-ink', 'font-medium', 'border-ink');
+              moreBtn.classList.remove('border-transparent');
+            }
+          }
         }
 
         const mobileNav = document.getElementById('mobileNavCats');
