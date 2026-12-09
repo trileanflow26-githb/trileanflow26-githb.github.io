@@ -106,14 +106,7 @@
       </button>
 
       <!-- Center: Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-[12px] tracking-[0.08em] uppercase text-stoneMuted" aria-label="Main Categories">
-        <button data-nav-cat="All" class="nav-cat-btn text-ink font-medium border-b border-ink pb-0.5 transition-colors">All</button>
-        <button data-nav-cat="Tools" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Tools</button>
-        <button data-nav-cat="Books" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Books</button>
-        <button data-nav-cat="Art" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Art</button>
-        <button data-nav-cat="Toys" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Toys</button>
-        <button data-nav-cat="Clothes" class="nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors">Clothes</button>
-      </nav>
+      <nav id="headerNavCats" class="hidden md:flex items-center gap-7 text-[12px] tracking-[0.08em] uppercase text-stoneMuted" aria-label="Main Categories"></nav>
 
       <!-- Right: Utility Actions -->
       <div class="flex items-center gap-3 sm:gap-5">
@@ -188,14 +181,7 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileNavDrawer" class="hidden md:hidden border-t border-hairline bg-white px-4 py-4 space-y-3">
-      <div class="grid grid-cols-3 gap-2 text-[12px] uppercase tracking-[0.08em]">
-        <button data-nav-cat="All" class="mobile-cat-btn text-left py-2 border-b border-hairline text-ink font-medium">All</button>
-        <button data-nav-cat="Tools" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Tools</button>
-        <button data-nav-cat="Books" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Books</button>
-        <button data-nav-cat="Art" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Art</button>
-        <button data-nav-cat="Toys" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Toys</button>
-        <button data-nav-cat="Clothes" class="mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted">Clothes</button>
-      </div>
+      <div id="mobileNavCats" class="grid grid-cols-3 gap-2 text-[12px] uppercase tracking-[0.08em]"></div>
       <div class="pt-2">
         <button
           id="openManagerMobileBtn"
@@ -606,6 +592,7 @@
                 <div>
                   <label class="block font-mono text-[10px] uppercase text-stoneMuted mb-1">Category *</label>
                   <select name="category" class="w-full border border-hairline px-2.5 py-2 bg-white focus:outline-none focus:border-ink">
+                    <option value="Home">Home</option>
                     <option value="Tools">Tools</option>
                     <option value="Books">Books</option>
                     <option value="Art">Art</option>
@@ -822,7 +809,17 @@
         activeItemId: null
       };
 
-      const CATEGORIES = ['All', 'Tools', 'Books', 'Art', 'Toys', 'Clothes'];
+      const CATEGORY_ORDER = ['Home', 'Tools', 'Books', 'Art', 'Toys', 'Clothes'];
+
+      // Categories are derived from the catalog itself: a category only
+      // appears when at least one item carries it. Known categories keep
+      // the order above; any new category is appended alphabetically.
+      function getCategories() {
+        const present = [...new Set(catalog.map((i) => i.category).filter(Boolean))];
+        const ordered = CATEGORY_ORDER.filter((c) => present.includes(c));
+        const extras = present.filter((c) => !CATEGORY_ORDER.includes(c)).sort();
+        return ['All', ...ordered, ...extras];
+      }
 
       // ---------------------------------------------------------
       // 3. DOM REFERENCES
@@ -957,7 +954,9 @@
       function renderCategoryTabs() {
         categoryTabsContainer.innerHTML = '';
 
-        CATEGORIES.forEach((cat) => {
+        if (!getCategories().includes(state.category)) state.category = 'All';
+
+        getCategories().forEach((cat) => {
           const count = cat === 'All'
             ? catalog.length
             : catalog.filter((i) => i.category === cat).length;
@@ -978,6 +977,49 @@
           });
           categoryTabsContainer.appendChild(btn);
         });
+
+        renderNavCategories();
+      }
+
+      function renderNavCategories() {
+        const cats = getCategories();
+        const onPick = (cat) => {
+          state.category = cat;
+          syncHeaderNavActive();
+          renderAll();
+          mobileNavDrawer.classList.add('hidden');
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        const headerNav = document.getElementById('headerNavCats');
+        if (headerNav) {
+          headerNav.innerHTML = '';
+          cats.forEach((cat) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.navCat = cat;
+            btn.className = 'nav-cat-btn hover:text-ink pb-0.5 border-b border-transparent transition-colors';
+            btn.textContent = cat;
+            btn.addEventListener('click', () => onPick(cat));
+            headerNav.appendChild(btn);
+          });
+        }
+
+        const mobileNav = document.getElementById('mobileNavCats');
+        if (mobileNav) {
+          mobileNav.innerHTML = '';
+          cats.forEach((cat) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.navCat = cat;
+            btn.className = 'mobile-cat-btn text-left py-2 border-b border-hairline text-stoneMuted';
+            btn.textContent = cat;
+            btn.addEventListener('click', () => onPick(cat));
+            mobileNav.appendChild(btn);
+          });
+        }
+
+        syncHeaderNavActive();
       }
 
       function syncHeaderNavActive() {
