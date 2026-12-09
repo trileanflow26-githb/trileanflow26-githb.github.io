@@ -505,6 +505,12 @@
           >
             View &amp; Buy on Facebook Marketplace ↗
           </a>
+          <p
+            id="modalAskNote"
+            class="hidden text-center text-[11px] font-mono uppercase tracking-[0.08em] text-stoneMuted border border-dashed border-hairline py-3.5 px-5"
+          >
+            Ask about this item — not yet on Marketplace
+          </p>
 
           <div class="grid grid-cols-2 gap-2.5">
             <button
@@ -862,6 +868,7 @@
       const modalDetails = document.getElementById('modalDetails');
       const modalNote = document.getElementById('modalNote');
       const modalBuyBtn = document.getElementById('modalBuyBtn');
+      const modalAskNote = document.getElementById('modalAskNote');
       const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
       const modalShareBtn = document.getElementById('modalShareBtn');
 
@@ -1148,7 +1155,7 @@
 
               <div class="quick-view-bar hidden sm:flex opacity-0 translate-y-1 transition-all duration-200 absolute inset-x-3 bottom-3 bg-white/95 backdrop-blur-sm border border-hairline py-2 px-3 items-center justify-between text-[10px] font-mono uppercase tracking-[0.08em] text-ink">
                 <span>Quick View</span>
-                <span>${item.sold ? 'Sold' : 'Marketplace ↗'}</span>
+                <span>${item.sold ? 'Sold' : item.marketplaceUrl ? 'Marketplace ↗' : 'Ask about it'}</span>
               </div>
             </div>
 
@@ -1238,7 +1245,7 @@
         modalCategory.textContent = item.category;
         modalCondition.textContent = item.condition;
         modalDetails.textContent = item.details || 'Standard found object dimensions.';
-        modalNote.textContent = item.note || 'Photographed and listed on Facebook Marketplace.';
+        modalNote.textContent = item.note || (item.marketplaceUrl ? 'Photographed and listed on Facebook Marketplace.' : 'Photographed in the garage. Ask about this item.');
 
         if (item.sold) {
           modalAvailability.innerHTML = '<span class="w-1.5 h-1.5 bg-stoneMuted inline-block"></span> Sold';
@@ -1247,15 +1254,25 @@
 
           modalBuyBtn.textContent = 'Sold on Facebook Marketplace';
           modalBuyBtn.removeAttribute('href');
+          modalBuyBtn.classList.remove('hidden');
           modalBuyBtn.classList.add('opacity-40', 'pointer-events-none');
+          modalAskNote.classList.add('hidden');
+        } else if (!item.marketplaceUrl) {
+          modalAvailability.innerHTML = '<span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span> Available';
+          modalAvailability.className = 'inline-flex items-center gap-1.5 text-emerald-700';
+          modalSoldOverlay.classList.add('hidden');
+
+          modalBuyBtn.classList.add('hidden');
+          modalAskNote.classList.remove('hidden');
         } else {
           modalAvailability.innerHTML = '<span class="w-1.5 h-1.5 bg-emerald-600 inline-block"></span> Available';
           modalAvailability.className = 'inline-flex items-center gap-1.5 text-emerald-700';
           modalSoldOverlay.classList.add('hidden');
 
           modalBuyBtn.textContent = 'View & Buy on Facebook Marketplace ↗';
-          modalBuyBtn.href = item.marketplaceUrl || 'https://www.facebook.com/marketplace/';
-          modalBuyBtn.classList.remove('opacity-40', 'pointer-events-none');
+          modalBuyBtn.href = item.marketplaceUrl;
+          modalBuyBtn.classList.remove('hidden', 'opacity-40', 'pointer-events-none');
+          modalAskNote.classList.add('hidden');
         }
 
         // Gallery setup
